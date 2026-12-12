@@ -19,6 +19,7 @@ media/
 # Variables de entorno
 .env
 .env.*
+!.env.example
 
 # Editores / sistema
 .vscode/

@@ -40,4 +40,4 @@ def eliminar(request, id):
     if request.method == "POST":
         dato.delete()
         return redirect("lista")
-    return render(request, "miapp/eliminar.html", {"dato": dato})
+    return render(request, "InventarioDB/eliminar.html", {"dato": dato})

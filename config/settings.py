@@ -10,10 +10,17 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+import certifi
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Carga las credenciales locales desde .env (no se sube a Git).
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -74,11 +81,32 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+#DATABASES = {
+#        "default": {
+#                "ENGINE": "django.db.backends.sqlite3",
+#                "NAME": BASE_DIR / "db.sqlite3",
+#        }
+#}
+#
+# Ahora: TiDB Cloud (MySQL en la nube). Los datos salen de Connect en tidbcloud.com
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": {
+        "ENGINE": "django_tidb",
+        "NAME": os.environ.get("TIDB_NAME", "InventarioDB"),
+        "USER": os.environ.get("TIDB_USER", ""),
+        "PASSWORD": os.environ.get("TIDB_PASSWORD", ""),
+        "HOST": os.environ.get(
+            "TIDB_HOST", "gateway01.ap-northeast-1.prod.aws.tidbcloud.com"
+        ),
+        "PORT": int(os.environ.get("TIDB_PORT", "4000")),
+        "OPTIONS": {
+            "ssl": {
+                "ca": certifi.where(),
+                "check_hostname": True,
+            },
+        },
+    },
 }
 
 

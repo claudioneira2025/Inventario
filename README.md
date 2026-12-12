@@ -7,6 +7,17 @@ Aplicación web de inventario desarrollada con Django. Permite listar, crear, ed
 - Python 3.12 o superior
 - Django 5.2
 
+## Configuración de la base de datos
+
+El proyecto usa TiDB Cloud. Las credenciales se leen desde un archivo `.env`
+que **no se sube a GitHub**:
+
+```bash
+copy .env.example .env
+```
+
+Luego edita `.env` con tu usuario, contraseña y host de TiDB.
+
 ## Instalación
 
 ```bash
