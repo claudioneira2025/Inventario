@@ -16,7 +16,7 @@ que **no se sube a GitHub**:
 copy .env.example .env
 ```
 
-Luego edita `.env` con tu usuario, contraseña y host de TiDB.
+Luego edita `.env` con tu `DJANGO_SECRET_KEY` y las credenciales de TiDB.
 
 ## Instalación
 

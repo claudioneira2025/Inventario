@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 import certifi
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -26,8 +27,12 @@ load_dotenv(BASE_DIR / ".env")
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-9zed)s51dwi1-53_hzm&um@_7z709ay0le23_0%k)h6&9d#guu'
+# SECURITY WARNING: la clave secreta se lee desde .env y no se sube a Git.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "Falta DJANGO_SECRET_KEY. Crea un archivo .env basado en .env.example."
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
