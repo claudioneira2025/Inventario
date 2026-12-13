@@ -1,0 +1,12 @@
+{% extends 'InventarioDB/base.html' %}
+
+{% block contenido %}
+<h1>Crear cuenta</h1>
+<p>Esto está en registro.html.</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Crear cuenta</button>
+</form>
+{% endblock %}

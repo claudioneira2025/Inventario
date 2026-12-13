@@ -1,15 +1,29 @@
 from django.shortcuts import redirect, render
-
 from .models import Dato
+
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 
 
 # R · Leer: muestra todos los datos de la tabla
+from django.db.models import Sum
+from django.contrib.auth.decorators import login_required
+
+
+@login_required
 def lista(request):
     datos = Dato.objects.all()
+
+    total_stock = Dato.objects.aggregate(
+        total=Sum('stock')
+    )['total'] or 0
+
     contexto = {
         "datos": datos,
         "total": datos.count(),
+        "total_stock": total_stock,
     }
+
     return render(request, "InventarioDB/lista.html", contexto)
 
 # C · Crear: muestra el formulario y, al enviarlo, guarda un dato nuevo
@@ -41,3 +55,16 @@ def eliminar(request, id):
         dato.delete()
         return redirect("lista")
     return render(request, "InventarioDB/eliminar.html", {"dato": dato})
+
+
+# Paso 10 · Crear cuenta
+def registro(request):
+    if request.method == "POST":
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect("lista")
+    else:
+        form = UserCreationForm()
+    return render(request, "InventarioDB/registro.html", {"form": form})

@@ -8,8 +8,17 @@
     <header>
         <p>Encabezado: esto está en base.html</p>
         <nav>
-            <a href="{% url 'lista' %}">Lista</a>
-            <a href="{% url 'crear' %}">Crear dato</a>
+            <a href="/">La página (para personas)</a>
+            {% if user.is_authenticated %}
+                <span>Sesión iniciada: {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+                <a href="{% url 'registro' %}">Crear cuenta</a>
+            {% endif %}
         </nav>
     </header>
     <main>
