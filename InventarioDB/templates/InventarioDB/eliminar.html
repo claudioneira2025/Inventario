@@ -1,13 +1,93 @@
+
 {% extends "InventarioDB/base.html" %}
 
+{% block titulo %}Eliminar producto | InventarioDB{% endblock %}
+
+{% block encabezado %}
+Eliminar producto
+{% endblock %}
+
 {% block contenido %}
-<h1>Eliminar {{ dato.nombre }}</h1>
-<p>Esto está en eliminar.html. D · Eliminar: ¿seguro que quieres borrar la fila {{ dato.id }} (valor {{ dato.valor }}) de la tabla?</p>
 
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sí, eliminar</button>
-</form>
+<div style="max-width:600px; margin:30px auto; text-align:center;">
 
-<p><a href="{% url 'lista' %}">No, volver a la lista</a></p>
+    <!-- Icono de advertencia -->
+    <div style="width:75px; height:75px; margin:0 auto 22px;
+                background:#fee2e2; color:#dc2626;
+                border-radius:50%; display:flex;
+                align-items:center; justify-content:center;
+                font-size:35px;">
+        !
+    </div>
+
+    <span style="color:#dc2626; font-weight:700; font-size:13px;">
+        CONFIRMACIÓN DE ELIMINACIÓN
+    </span>
+
+    <h2 style="font-size:27px; color:#172554; margin:12px 0;">
+        ¿Eliminar este producto?
+    </h2>
+
+    <p style="color:#64748b; line-height:1.7; margin-bottom:25px;">
+        Estás a punto de eliminar un producto del inventario.
+        Esta acción no se puede deshacer.
+    </p>
+
+    <!-- Información del producto -->
+    <div style="background:#f8fafc; border:1px solid #e2e8f0;
+                border-radius:14px; padding:22px;
+                text-align:left; margin-bottom:25px;">
+
+        <span style="font-size:12px; color:#64748b;">
+            PRODUCTO SELECCIONADO
+        </span>
+
+        <h3 style="color:#172554; margin:8px 0 15px;">
+            {{ dato.nombre }}
+        </h3>
+
+        <div style="display:flex; justify-content:space-between;
+                    gap:12px; margin-bottom:10px;">
+            <span style="color:#64748b;">Código:</span>
+            <strong>#{{ dato.id }}</strong>
+        </div>
+
+        <div style="display:flex; justify-content:space-between;
+                    gap:12px; margin-bottom:10px;">
+            <span style="color:#64748b;">Precio:</span>
+            <strong>${{ dato.valor }}</strong>
+        </div>
+
+        <div style="display:flex; justify-content:space-between;
+                    gap:12px;">
+            <span style="color:#64748b;">Stock disponible:</span>
+            <strong>{{ dato.stock }} unidades</strong>
+        </div>
+
+    </div>
+
+    <!-- Advertencia -->
+    <div style="background:#fff7ed; color:#9a3412;
+                border-radius:10px; padding:13px;
+                font-size:13px; margin-bottom:25px;">
+        ⚠️ Al confirmar, el producto será eliminado
+        permanentemente del inventario.
+    </div>
+
+    <!-- Acciones -->
+    <form method="post" style="display:flex; justify-content:center;
+                               gap:12px; flex-wrap:wrap;">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            🗑 Sí, eliminar producto
+        </button>
+
+        <a href="{% url 'lista' %}" class="btn btn-secondary">
+            ← Cancelar
+        </a>
+    </form>
+
+</div>
+
 {% endblock %}

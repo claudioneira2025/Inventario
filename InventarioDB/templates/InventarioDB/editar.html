@@ -1,23 +1,99 @@
+
 {% extends "InventarioDB/base.html" %}
 
-{% block contenido %}
-<h1>Editar {{ dato.nombre }}</h1>
-<p>Esto está en editar.html. U · Actualizar: al presionar «Guardar cambios», se modifica la fila {{ dato.id }} de la tabla.</p>
+{% block titulo %}Editar producto | InventarioDB{% endblock %}
 
-<form method="post">
-    {% csrf_token %}
-    <p>
-        Nombre:
-        <input type="text" name="nombre" value="{{ dato.nombre }}" required>
-    </p>
-    <p>
-        Valor:
-        <input type="number" name="valor" value="{{ dato.valor }}" required>
-    </p>
-    <p>
-        Stock:
-        <input type="number" name="stock" value="{{ dato.stock }}" required>
-    </p>
-    <button type="submit">Guardar cambios</button>
-</form>
+{% block encabezado %}
+Editar producto
+{% endblock %}
+
+{% block contenido %}
+
+<div style="max-width:650px; margin:auto;">
+
+    <div style="margin-bottom:25px;">
+        <span style="color:#f97316; font-weight:700; font-size:13px;">
+            GESTIÓN DE INVENTARIO
+        </span>
+
+        <h2 style="font-size:25px; margin:8px 0; color:#172554;">
+            Modificar producto
+        </h2>
+
+        <p style="color:#64748b; font-size:14px;">
+            Actualiza la información del producto seleccionado.
+        </p>
+    </div>
+
+    <div style="background:#f8fafc; padding:15px 18px;
+                border-radius:12px; margin-bottom:25px;
+                border-left:4px solid #f97316;">
+
+        <span style="color:#64748b; font-size:13px;">
+            PRODUCTO SELECCIONADO
+        </span>
+
+        <h3 style="margin-top:5px; color:#172554;">
+            {{ dato.nombre }}
+        </h3>
+
+        <small style="color:#64748b;">
+            Código de producto: #{{ dato.id }}
+        </small>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="nombre">Nombre del producto</label>
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                value="{{ dato.nombre }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="valor">Precio del producto ($)</label>
+            <input
+                type="number"
+                id="valor"
+                name="valor"
+                min="0"
+                value="{{ dato.valor }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="stock">Cantidad disponible</label>
+            <input
+                type="number"
+                id="stock"
+                name="stock"
+                min="0"
+                value="{{ dato.stock }}"
+                required
+            >
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;
+                    margin-top:30px;">
+
+            <button type="submit" class="btn btn-primary">
+                ✓ Guardar cambios
+            </button>
+
+            <a href="{% url 'lista' %}" class="btn btn-secondary">
+                ← Volver al inventario
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
 {% endblock %}

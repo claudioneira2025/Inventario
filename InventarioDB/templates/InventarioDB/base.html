@@ -1,31 +1,266 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Inventario</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}InventarioDB{% endblock %}</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #172554;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: #f97316;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #263b70;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+            border-top: 1px solid #334477;
+        }
+
+        .sidebar-bottom p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 9px;
+            background: #f97316;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #ea580c;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #1725540d;
+            font-size: 14px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px #1725540d;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+        }
+
+        .btn-secondary {
+            background: #e8edf6;
+            color: #172554;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe2ee;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px #f9731620;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 750px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <p>Encabezado: esto está en base.html</p>
-        <nav>
-            <a href="/">La página (para personas)</a>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Inventario<span>DB</span></div>
+
+        <nav class="menu">
+            <a href="{% url 'lista' %}">📦 Inventario</a>
+
+            {% if user.is_superuser %}
+                <a href="{% url 'crear' %}">➕ Agregar producto</a>
+                <a href="/admin/">⚙ Administración</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-bottom">
             {% if user.is_authenticated %}
-                <span>Sesión iniciada: {{ user.username }}</span>
-                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                <p>Sesión: {{ user.username }}</p>
+
+                <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
-                    <button type="submit">Cerrar sesión</button>
+                    <button class="logout-button" type="submit">
+                        Cerrar sesión
+                    </button>
                 </form>
             {% else %}
                 <a href="{% url 'login' %}">Iniciar sesión</a>
-                <a href="{% url 'registro' %}">Crear cuenta</a>
             {% endif %}
-        </nav>
-    </header>
-    <main>
-        {% block contenido %}{% endblock %}
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h1>{% block encabezado %}Panel de inventario{% endblock %}</h1>
+            <div class="user-info">
+                👤 {{ user.username }}
+            </div>
+        </div>
+
+        <section class="content-card">
+            {% block contenido %}
+            {% endblock %}
+        </section>
+
+        <footer class="footer">
+            InventarioDB · Sistema de gestión de inventario
+        </footer>
     </main>
-    <footer>
-        <p>Pie de página: esto está en base.html</p>
-    </footer>
+
+</div>
 </body>
 </html>
