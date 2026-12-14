@@ -1,23 +1,107 @@
 {% extends "InventarioDB/base.html" %}
 
-{% block contenido %}
-<h1>Crear dato</h1>
-<p>Esto está en crear.html. C · Crear: al presionar «Guardar», se agrega una fila a la tabla InventarioDB_dato.</p>
+{% block titulo %}Agregar producto | InventarioDB{% endblock %}
 
-<form method="post">
-    {% csrf_token %}
-    <p>
-        Nombre:
-        <input type="text" name="nombre" required>
+{% block encabezado %}
+Agregar producto
+{% endblock %}
+
+{% block contenido %}
+
+<div style="max-width:750px; margin:20px auto;">
+
+    <div style="margin-bottom:28px;">
+        <span style="color:#f97316; font-size:12px; font-weight:800; letter-spacing:1px;">
+            GESTIÓN DE INVENTARIO
+        </span>
+
+        <h2 style="color:#172554; font-size:27px; margin:8px 0;">
+            Registrar nuevo producto
+        </h2>
+
+        <p style="color:#64748b; line-height:1.6;">
+            Completa los siguientes datos para incorporar un producto al inventario.
+        </p>
+    </div>
+
+    <div style="background:white; border:1px solid #e2e8f0;
+                border-radius:16px; padding:30px;
+                box-shadow:0 5px 20px #1725540d;">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div style="margin-bottom:22px;">
+                <label style="display:block; color:#334155;
+                              font-weight:700; margin-bottom:9px;">
+                    Nombre del producto
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Ej: Zapatillas Adidas"
+                    required
+                    style="width:100%; box-sizing:border-box;
+                           padding:13px; border:1px solid #cbd5e1;
+                           border-radius:9px; font-size:14px;">
+            </div>
+
+            <div style="margin-bottom:22px;">
+                <label style="display:block; color:#334155;
+                              font-weight:700; margin-bottom:9px;">
+                    Precio del producto ($)
+                </label>
+
+                <input
+                    type="number"
+                    name="valor"
+                    placeholder="Ej: 15990"
+                    min="0"
+                    required
+                    style="width:100%; box-sizing:border-box;
+                           padding:13px; border:1px solid #cbd5e1;
+                           border-radius:9px; font-size:14px;">
+            </div>
+
+            <div style="margin-bottom:28px;">
+                <label style="display:block; color:#334155;
+                              font-weight:700; margin-bottom:9px;">
+                    Stock disponible
+                </label>
+
+                <input
+                    type="number"
+                    name="stock"
+                    placeholder="Ej: 20"
+                    min="0"
+                    required
+                    style="width:100%; box-sizing:border-box;
+                           padding:13px; border:1px solid #cbd5e1;
+                           border-radius:9px; font-size:14px;">
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;
+                        border-top:1px solid #e2e8f0;
+                        padding-top:22px;">
+
+                <button type="submit" class="btn btn-primary">
+                    + Guardar producto
+                </button>
+
+                <a href="{% url 'lista' %}" class="btn btn-secondary">
+                    ← Volver al inventario
+                </a>
+
+            </div>
+        </form>
+    </div>
+
+    <p style="text-align:center; color:#94a3b8;
+              font-size:12px; margin-top:20px;">
+        InventarioDB · Sistema de gestión de productos
     </p>
-    <p>
-        Valor:
-        <input type="number" name="valor" required>
-    </p>
-    <p>
-        Stock:
-        <input type="number" name="stock" required>
-    </p>
-    <button type="submit">Guardar</button>
-</form>
+
+</div>
+
 {% endblock %}
