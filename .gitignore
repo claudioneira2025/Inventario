@@ -21,6 +21,9 @@ media/
 .env.*
 !.env.example
 
+# Certificados locales
+isrgrootx1.pem
+
 # Editores / sistema
 .vscode/
 .idea/
