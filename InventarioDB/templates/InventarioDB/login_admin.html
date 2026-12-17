@@ -1,0 +1,250 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso administrador | InventarioDB</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a120b, #4a2a12);
+            padding: 20px;
+        }
+
+        .contenedor {
+            display: flex;
+            width: 900px;
+            max-width: 100%;
+            min-height: 540px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        .panel-izquierdo {
+            width: 45%;
+            background: linear-gradient(145deg, #7c2d12, #c2410c);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .panel-izquierdo h1 {
+            font-size: 34px;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .panel-izquierdo p {
+            color: #ffedd5;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .icono {
+            font-size: 65px;
+            margin-bottom: 25px;
+        }
+
+        .panel-derecho {
+            width: 55%;
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .panel-derecho h2 {
+            font-size: 29px;
+            color: #7c2d12;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #7b8495;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9deea;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #c2410c;
+            box-shadow: 0 0 0 3px rgba(194,65,12,0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #c2410c;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #9a3412;
+            transform: translateY(-2px);
+        }
+
+        .registro {
+            text-align: center;
+            margin-top: 25px;
+            color: #737d8f;
+            font-size: 14px;
+        }
+
+        .registro a {
+            color: #c2410c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .registro a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fef3f2;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            color: #fff7ed;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            margin-bottom: 18px;
+            width: fit-content;
+        }
+
+        @media (max-width: 650px) {
+            .panel-izquierdo {
+                display: none;
+            }
+
+            .panel-derecho {
+                width: 100%;
+                padding: 45px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="panel-izquierdo">
+        <div class="logo">InventarioDB</div>
+
+        <div class="badge">ACCESO RESTRINGIDO</div>
+
+        <div class="icono">&#128274;</div>
+
+        <h1>Panel de administración</h1>
+
+        <p>
+            Ingresa con tu cuenta de administrador para gestionar
+            productos, stock y la configuración del inventario.
+        </p>
+    </div>
+
+    <div class="panel-derecho">
+
+        <h2>Acceso administrador</h2>
+
+        <p class="subtitulo">
+            Usa tus credenciales de administrador para continuar.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="error">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}<br>
+                    {% empty %}
+                        Usuario o contraseña incorrectos. Verifica tus datos e inténtalo nuevamente.
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <label for="{{ form.username.id_for_label }}">
+                Usuario administrador
+            </label>
+            {{ form.username }}
+
+            <label for="{{ form.password.id_for_label }}">
+                Contraseña
+            </label>
+            {{ form.password }}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit">
+                Entrar como administrador
+            </button>
+        </form>
+
+        <div class="registro">
+            ¿Eres usuario normal?
+            <a href="{% url 'login' %}">Inicia sesión aquí</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

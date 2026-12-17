@@ -74,6 +74,21 @@
             font-weight: 600;
         }
 
+        .btn-salir {
+            background: none;
+            border: none;
+            color: #ffb18a;
+            font-weight: 600;
+            font-size: inherit;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .btn-salir:hover {
+            text-decoration: underline;
+        }
+
         /* CONTENIDO */
         .contenido {
             flex: 1;
@@ -296,7 +311,10 @@
         </nav>
 
         <div class="salir">
-            <a href="{% url 'logout' %}">↪ Cerrar sesión</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-salir">⏻ Cerrar sesión</button>
+            </form>
         </div>
 
     </aside>
@@ -332,10 +350,11 @@
 
             <div class="tabla-encabezado">
                 <h2>Productos registrados</h2>
-
+                {% if request.user.is_superuser %}
                 <a href="{% url 'crear' %}" class="boton">
                     + Agregar producto
                 </a>
+                {% endif %}
             </div>
 
             <input
@@ -383,11 +402,12 @@
                             </td>
 
                             <td class="acciones">
-                                <a href="{% url 'editar' dato.id %}"
-                                   class="editar">Editar</a>
-
-                                <a href="{% url 'eliminar' dato.id %}"
-                                   class="eliminar">Eliminar</a>
+                                {% if request.user.is_superuser %}
+                                <a href="{% url 'editar' dato.id %}" class="editar">Editar</a>
+                                <a href="{% url 'eliminar' dato.id %}" class="eliminar">Eliminar</a>
+                                {% else %}
+                                <span style="color:#94a3b8;">Solo lectura</span>
+                                {% endif %}
                             </td>
                         </tr>
 

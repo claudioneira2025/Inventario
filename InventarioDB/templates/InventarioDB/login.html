@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -143,6 +142,23 @@
             text-decoration: underline;
         }
 
+        .admin-link {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .admin-link a {
+            color: #334e8a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .admin-link a:hover {
+            text-decoration: underline;
+        }
+
         .error {
             color: #b42318;
             background: #fef3f2;
@@ -170,9 +186,9 @@
 <div class="contenedor">
 
     <div class="panel-izquierdo">
-        <div class="logo">📦 InventarioDB</div>
+        <div class="logo">InventarioDB</div>
 
-        <div class="icono">👟</div>
+        <div class="icono">&#128230;</div>
 
         <h1>Gestiona tu inventario de forma inteligente</h1>
 
@@ -195,8 +211,11 @@
 
             {% if form.errors %}
                 <div class="error">
-                    Usuario o contraseña incorrectos.
-                    Verifica tus datos e inténtalo nuevamente.
+                    {% for error in form.non_field_errors %}
+                        {{ error }}<br>
+                    {% empty %}
+                        Usuario o contraseña incorrectos. Verifica tus datos e inténtalo nuevamente.
+                    {% endfor %}
                 </div>
             {% endif %}
 
@@ -222,6 +241,11 @@
         <div class="registro">
             ¿No tienes una cuenta?
             <a href="{% url 'registro' %}">Crear cuenta</a>
+        </div>
+
+        <div class="admin-link">
+            ¿Eres administrador?
+            <a href="{% url 'login_admin' %}">Ingresar como administrador</a>
         </div>
 
     </div>

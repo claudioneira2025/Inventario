@@ -1,25 +1,57 @@
-from django.shortcuts import redirect, render
+﻿from django.shortcuts import redirect, render
 from .models import Dato
 
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.views import LoginView
 
-# R · Leer: muestra todos los datos de la tabla
 from django.db.models import Sum
-from django.contrib.auth.decorators import login_required
+
 
 def es_administrador(user):
     return user.is_superuser
 
 
-@login_required(login_url='login')
+class UsuarioLoginView(LoginView):
+    template_name = "InventarioDB/login.html"
+    redirect_authenticated_user = False
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and not request.user.is_superuser:
+            return redirect("lista")
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        user = form.get_user()
+        if user.is_superuser:
+            form.add_error(None, "Los administradores deben ingresar por el acceso de administrador.")
+            return self.form_invalid(form)
+        return super().form_valid(form)
+
+
+class AdminLoginView(LoginView):
+    template_name = "InventarioDB/login_admin.html"
+    redirect_authenticated_user = False
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and request.user.is_superuser:
+            return redirect("lista")
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        user = form.get_user()
+        if not user.is_superuser:
+            form.add_error(None, "Esta cuenta no tiene permisos de administrador.")
+            return self.form_invalid(form)
+        return super().form_valid(form)
+
+
+@login_required(login_url="login")
 def lista(request):
     datos = Dato.objects.all()
 
-    total_stock = Dato.objects.aggregate(
-        total=Sum('stock')
-    )['total'] or 0
+    total_stock = Dato.objects.aggregate(total=Sum("stock"))["total"] or 0
 
     contexto = {
         "datos": datos,
@@ -29,8 +61,9 @@ def lista(request):
 
     return render(request, "InventarioDB/lista.html", contexto)
 
-# C · Crear: muestra el formulario y, al enviarlo, guarda un dato nuevo
-@login_required(login_url='login')
+
+# C - Crear
+@login_required(login_url="login")
 @user_passes_test(es_administrador)
 def crear(request):
     if request.method == "POST":
@@ -42,21 +75,23 @@ def crear(request):
         return redirect("lista")
     return render(request, "InventarioDB/crear.html")
 
-# U · Actualizar: muestra el formulario con el dato y, al enviarlo, guarda los cambios
-@login_required(login_url='login')
+
+# U - Actualizar
+@login_required(login_url="login")
 @user_passes_test(es_administrador)
 def editar(request, id):
     dato = Dato.objects.get(id=id)
     if request.method == "POST":
         dato.nombre = request.POST["nombre"]
         dato.valor = request.POST["valor"]
-        dato.stock = request.POST["stock"]  # Actualiza el valor del stock
+        dato.stock = request.POST["stock"]
         dato.save()
         return redirect("lista")
     return render(request, "InventarioDB/editar.html", {"dato": dato})
 
-# D · Eliminar: pide confirmación y, al confirmar, borra el dato
-@login_required(login_url='login')
+
+# D - Eliminar
+@login_required(login_url="login")
 @user_passes_test(es_administrador)
 def eliminar(request, id):
     dato = Dato.objects.get(id=id)
@@ -66,7 +101,7 @@ def eliminar(request, id):
     return render(request, "InventarioDB/eliminar.html", {"dato": dato})
 
 
-# Paso 10 · Crear cuenta
+# Crear cuenta
 def registro(request):
     if request.method == "POST":
         form = UserCreationForm(request.POST)
