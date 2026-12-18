@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "rest_framework",
     'InventarioDB',
 ]
 
@@ -157,3 +158,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "lista"
 LOGOUT_REDIRECT_URL = "login"
+
+# Paso 8: proteger la API
+# Ver (GET): cualquiera. Crear, editar y eliminar: solo con sesión iniciada
+# API: usuarios autenticados pueden ver; solo administradores pueden crear/editar/eliminar
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": [
+        "InventarioDB.permissions.IsAdminOrReadOnly",
+    ],
+}

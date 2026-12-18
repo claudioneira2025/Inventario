@@ -223,8 +223,10 @@
 
             {% if user.is_superuser %}
                 <a href="{% url 'crear' %}">➕ Agregar producto</a>
+                <a href="{% url 'crear_proveedor' %}">🏢 Agregar proveedor</a>
                 <a href="/admin/">⚙ Administración</a>
             {% endif %}
+            <a href="/api/">&#128187; API (JSON)</a>
         </nav>
 
         <div class="sidebar-bottom">

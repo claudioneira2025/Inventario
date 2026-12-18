@@ -307,7 +307,10 @@
 
         <nav class="menu">
             <a href="{% url 'lista' %}" class="activo">📊 Inventario</a>
+            <a href="/api/">💻 API (JSON)</a>
+            {% if request.user.is_superuser %}
             <a href="/admin/">⚙ Administración</a>
+            {% endif %}
         </nav>
 
         <div class="salir">
@@ -374,7 +377,7 @@
                             <th>Producto</th>
                             <th>Valor</th>
                             <th>Stock</th>
-                            <th>Acciones</th>
+                            {% if request.user.is_superuser %}<th>Acciones</th>{% endif %}
                         </tr>
                     </thead>
 
@@ -401,20 +404,18 @@
                                 {% endif %}
                             </td>
 
+                            {% if request.user.is_superuser %}
                             <td class="acciones">
-                                {% if request.user.is_superuser %}
                                 <a href="{% url 'editar' dato.id %}" class="editar">Editar</a>
                                 <a href="{% url 'eliminar' dato.id %}" class="eliminar">Eliminar</a>
-                                {% else %}
-                                <span style="color:#94a3b8;">Solo lectura</span>
-                                {% endif %}
                             </td>
+                            {% endif %}
                         </tr>
 
                         {% empty %}
 
                         <tr>
-                            <td colspan="5" class="vacio">
+                            <td colspan="{% if request.user.is_superuser %}5{% else %}4{% endif %}" class="vacio">
                                 No hay productos registrados.
                             </td>
                         </tr>
@@ -427,6 +428,48 @@
 
             </div>
 
+        </section>
+
+        <section class="tabla-contenedor" style="margin-top: 28px;">
+            <div class="tabla-encabezado">
+                <h2>Proveedores</h2>
+                {% if request.user.is_superuser %}
+                <a href="{% url 'crear_proveedor' %}" class="boton">+ Agregar proveedor</a>
+                {% endif %}
+            </div>
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            {% if request.user.is_superuser %}<th>Acciones</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for proveedor in proveedores %}
+                        <tr>
+                            <td>{{ proveedor.id }}</td>
+                            <td><strong>{{ proveedor.nombre }}</strong></td>
+                            <td>{{ proveedor.telefono }}</td>
+                            <td>{{ proveedor.correo }}</td>
+                            {% if request.user.is_superuser %}
+                            <td class="acciones">
+                                <a href="{% url 'editar_proveedor' proveedor.id %}" class="editar">Editar</a>
+                                <a href="{% url 'eliminar_proveedor' proveedor.id %}" class="eliminar">Eliminar</a>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="{% if request.user.is_superuser %}5{% else %}4{% endif %}" class="vacio">No hay proveedores registrados.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </section>
 
     </main>

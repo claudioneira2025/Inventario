@@ -1,0 +1,59 @@
+{% extends "InventarioDB/base.html" %}
+
+{% block titulo %}Editar proveedor | InventarioDB{% endblock %}
+
+{% block encabezado %}Editar proveedor{% endblock %}
+
+{% block contenido %}
+
+<div style="max-width:650px; margin:auto;">
+
+    <div style="margin-bottom:25px;">
+        <span style="color:#f97316; font-weight:700; font-size:13px;">
+            GESTI?N DE PROVEEDORES
+        </span>
+
+        <h2 style="font-size:25px; margin:8px 0; color:#172554;">
+            Modificar proveedor
+        </h2>
+
+        <p style="color:#64748b; font-size:14px;">
+            Actualiza la informaci?n del proveedor seleccionado.
+        </p>
+    </div>
+
+    <div style="background:#f8fafc; padding:15px 18px;
+                border-radius:12px; margin-bottom:25px;
+                border-left:4px solid #f97316;">
+        <span style="color:#64748b; font-size:13px;">PROVEEDOR SELECCIONADO</span>
+        <h3 style="margin-top:5px; color:#172554;">{{ proveedor.nombre }}</h3>
+        <small style="color:#64748b;">C?digo de proveedor: #{{ proveedor.id }}</small>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="nombre">Nombre del proveedor</label>
+            <input type="text" id="nombre" name="nombre" value="{{ proveedor.nombre }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Tel?fono</label>
+            <input type="text" id="telefono" name="telefono" value="{{ proveedor.telefono }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="correo">Correo electr?nico</label>
+            <input type="email" id="correo" name="correo" value="{{ proveedor.correo }}" required>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:30px;">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a href="{% url 'lista' %}" class="btn btn-secondary">? Volver al inventario</a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

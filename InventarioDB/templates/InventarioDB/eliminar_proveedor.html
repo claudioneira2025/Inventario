@@ -1,0 +1,66 @@
+{% extends "InventarioDB/base.html" %}
+
+{% block titulo %}Eliminar proveedor | InventarioDB{% endblock %}
+
+{% block encabezado %}Eliminar proveedor{% endblock %}
+
+{% block contenido %}
+
+<div style="max-width:600px; margin:30px auto; text-align:center;">
+
+    <div style="width:75px; height:75px; margin:0 auto 22px;
+                background:#fee2e2; color:#dc2626;
+                border-radius:50%; display:flex;
+                align-items:center; justify-content:center;
+                font-size:35px;">
+        !
+    </div>
+
+    <span style="color:#dc2626; font-weight:700; font-size:13px;">
+        CONFIRMACI?N DE ELIMINACI?N
+    </span>
+
+    <h2 style="font-size:27px; color:#172554; margin:12px 0;">
+        ?Eliminar este proveedor?
+    </h2>
+
+    <p style="color:#64748b; line-height:1.7; margin-bottom:25px;">
+        Est?s a punto de eliminar un proveedor. Esta acci?n no se puede deshacer.
+    </p>
+
+    <div style="background:#f8fafc; border:1px solid #e2e8f0;
+                border-radius:14px; padding:22px;
+                text-align:left; margin-bottom:25px;">
+
+        <span style="font-size:12px; color:#64748b;">PROVEEDOR SELECCIONADO</span>
+        <h3 style="color:#172554; margin:8px 0 15px;">{{ proveedor.nombre }}</h3>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <span style="color:#64748b;">C?digo:</span>
+            <strong>#{{ proveedor.id }}</strong>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:10px;">
+            <span style="color:#64748b;">Tel?fono:</span>
+            <strong>{{ proveedor.telefono }}</strong>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:12px;">
+            <span style="color:#64748b;">Correo:</span>
+            <strong>{{ proveedor.correo }}</strong>
+        </div>
+    </div>
+
+    <div style="background:#fff7ed; color:#9a3412; border-radius:10px; padding:13px; font-size:13px; margin-bottom:25px;">
+        Al confirmar, el proveedor ser? eliminado permanentemente.
+    </div>
+
+    <form method="post" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">S?, eliminar proveedor</button>
+        <a href="{% url 'lista' %}" class="btn btn-secondary">? Cancelar</a>
+    </form>
+
+</div>
+
+{% endblock %}
